@@ -1,0 +1,138 @@
+import { describe, it, expect } from "vitest";
+import {
+  buildBreadcrumbList,
+  buildOrganization,
+  buildLocalBusiness,
+  buildFaqPage,
+  buildService,
+} from "./json-ld-builders";
+import { BUSINESS } from "../business";
+
+// TDD lockfile for the JSON-LD builder schema shapes. Schema.org structures
+// are externally observable contracts — once Google has crawled and indexed
+// the markup, breaking the shape silently is hostile. Tests pin the field
+// names + positions.
+
+describe("buildBreadcrumbList", () => {
+  it("produces a valid schema.org BreadcrumbList with 1-based positions", () => {
+    const out = buildBreadcrumbList([
+      { name: "Home", url: "https://example.com/" },
+      { name: "AI Automation", url: "https://example.com/ai-automation" },
+      {
+        name: "Workflow Audit",
+        url: "https://example.com/ai-automation/workflow-audit",
+      },
+    ]);
+
+    expect(out["@context"]).toBe("https://schema.org");
+    expect(out["@type"]).toBe("BreadcrumbList");
+    expect(out.itemListElement).toHaveLength(3);
+
+    expect(out.itemListElement[0]).toEqual({
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://example.com/",
+    });
+    expect(out.itemListElement[1].position).toBe(2);
+    expect(out.itemListElement[2].position).toBe(3);
+    expect(out.itemListElement[2].item).toBe(
+      "https://example.com/ai-automation/workflow-audit",
+    );
+  });
+
+  it("handles a single-item list (edge case — caller decides whether to render)", () => {
+    const out = buildBreadcrumbList([
+      { name: "Home", url: "https://example.com/" },
+    ]);
+    expect(out.itemListElement).toHaveLength(1);
+    expect(out.itemListElement[0].position).toBe(1);
+  });
+
+  it("handles an empty list without throwing", () => {
+    const out = buildBreadcrumbList([]);
+    expect(out["@type"]).toBe("BreadcrumbList");
+    expect(out.itemListElement).toEqual([]);
+  });
+});
+
+describe("buildOrganization", () => {
+  it("emits NAP fields sourced from lib/business.ts (single source of truth)", () => {
+    const out = buildOrganization();
+    expect(out["@context"]).toBe("https://schema.org");
+    expect(out["@type"]).toBe("Organization");
+    expect(out.name).toBe(BUSINESS.name);
+    expect(out.contactPoint.telephone).toBe(BUSINESS.telephone);
+    expect(out.contactPoint.email).toBe(BUSINESS.email);
+    // 5 service-area cities, in CLAUDE.md §0 order
+    expect(out.contactPoint.areaServed).toEqual(BUSINESS.serviceArea);
+    // GBP URL is the locked sameAs entry
+    expect(out.sameAs).toContain(BUSINESS.gbpUrl);
+  });
+});
+
+describe("buildLocalBusiness", () => {
+  it("omits openingHours (AI CEO call #1 — no confirmed hours)", () => {
+    const out = buildLocalBusiness();
+    expect(out).not.toHaveProperty("openingHours");
+  });
+
+  it("declares both LocalBusiness and ProfessionalService types", () => {
+    const out = buildLocalBusiness();
+    expect(out["@type"]).toEqual(["LocalBusiness", "ProfessionalService"]);
+  });
+
+  it("includes a City entry per service-area city", () => {
+    const out = buildLocalBusiness();
+    expect(out.areaServed).toHaveLength(BUSINESS.serviceArea.length);
+    expect(out.areaServed[0]).toEqual({ "@type": "City", name: "Redlands" });
+  });
+
+  it("address is service-area only — no streetAddress field", () => {
+    const out = buildLocalBusiness();
+    expect(out.address).not.toHaveProperty("streetAddress");
+    expect(out.address.addressLocality).toBe("Redlands");
+    expect(out.address.addressRegion).toBe("CA");
+  });
+});
+
+describe("buildFaqPage", () => {
+  it("maps Q/A pairs into schema.org FAQPage shape", () => {
+    const out = buildFaqPage([
+      { question: "Do you serve Yucaipa?", answer: "Yes — full Inland Empire." },
+    ]);
+    expect(out["@type"]).toBe("FAQPage");
+    expect(out.mainEntity).toHaveLength(1);
+    expect(out.mainEntity[0]["@type"]).toBe("Question");
+    expect(out.mainEntity[0].name).toBe("Do you serve Yucaipa?");
+    expect(out.mainEntity[0].acceptedAnswer.text).toBe(
+      "Yes — full Inland Empire.",
+    );
+  });
+});
+
+describe("buildService", () => {
+  it("includes optional Offer block when offerPrice is provided", () => {
+    const out = buildService({
+      name: "Standard Plan",
+      description: "Monthly retainer.",
+      url: "https://example.com/standard-plan",
+      offerPrice: { value: 1500, currency: "USD" },
+    });
+    expect(out["@type"]).toBe("Service");
+    expect(out.offers).toMatchObject({
+      "@type": "Offer",
+      price: 1500,
+      priceCurrency: "USD",
+    });
+  });
+
+  it("omits Offer block when offerPrice is absent", () => {
+    const out = buildService({
+      name: "Free Audit",
+      description: "Complimentary review.",
+      url: "https://example.com/free-audit",
+    });
+    expect(out).not.toHaveProperty("offers");
+  });
+});
