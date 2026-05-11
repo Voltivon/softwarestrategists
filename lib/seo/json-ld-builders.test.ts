@@ -6,7 +6,7 @@ import {
   buildFaqPage,
   buildService,
 } from "./json-ld-builders";
-import { BUSINESS } from "../business";
+import { BUSINESS } from "@/lib/business";
 
 // TDD lockfile for the JSON-LD builder schema shapes. Schema.org structures
 // are externally observable contracts — once Google has crawled and indexed

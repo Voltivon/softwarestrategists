@@ -1,0 +1,128 @@
+/* Mobile menu chrome. Tokens resolve against globals.css @theme. */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--color-fg);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Hide hamburger ≥768px — desktop nav takes over. */
+@media (min-width: 768px) {
+  .toggle {
+    display: none;
+  }
+}
+
+.toggleGlyph {
+  display: inline-flex;
+}
+
+/* ---------- Backdrop ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 60;
+  /* Mirrors the panel breakpoint — never visible ≥768px. */
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    display: none;
+  }
+}
+
+/* ---------- Slide-out panel ---------- */
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(85vw, 320px);
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  z-index: 70;
+  padding: 5rem 1.5rem 2rem;
+  transform: translateX(100%);
+  transition: transform 200ms ease;
+  /* While closed, kept off-screen + non-interactive. aria-hidden also set. */
+  visibility: hidden;
+}
+
+.panelOpen {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Belt-and-suspenders: never visible ≥768px even if open state lingers. */
+@media (min-width: 768px) {
+  .panel,
+  .panelOpen {
+    display: none;
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.link {
+  display: block;
+  padding: 0.875rem 0;
+  color: var(--color-fg);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-border);
+  transition: color 150ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.linkCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+
+.linkCta:hover,
+.linkCta:focus-visible {
+  background: var(--color-fg);
+  text-decoration: none;
+}

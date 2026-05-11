@@ -120,7 +120,7 @@ export function buildService(input: ServiceJsonLdInput) {
           },
         }
       : {}),
-  };
+  } as const;
 }
 
 // ---------------------------------------------------------------------------
