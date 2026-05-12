@@ -200,4 +200,114 @@ describe("buildService", () => {
     });
     expect(out).not.toHaveProperty("offers");
   });
+
+  // /free-audit additive surface — Step 7 (Phase 1) extends the builder so
+  // the Free Audit page can:
+  //   1. stamp a stable `@id` on the Service node,
+  //   2. reference the shared LocalBusiness `@id` instead of inlining
+  //      Organization as provider,
+  //   3. emit a one-shot Offer with `price: "0"` + availability + url,
+  //   4. override `serviceType` so it differs from `name`.
+  // Backward compat with /standard-plan + /premium-plan is verified above.
+
+  it("stamps Service @id when id is supplied (/free-audit usage)", () => {
+    const out = buildService({
+      name: "Free Local SEO Audit",
+      description: "Free local SEO audit.",
+      url: "https://example.com/free-audit",
+      id: "https://example.com/free-audit#service",
+    });
+    expect(out["@id"]).toBe("https://example.com/free-audit#service");
+  });
+
+  it("omits @id when id is absent (plan-page backward compat)", () => {
+    const out = buildService({
+      name: "Standard Plan",
+      description: "Monthly retainer.",
+      url: "https://example.com/standard-plan",
+    });
+    expect(out).not.toHaveProperty("@id");
+  });
+
+  it("uses providerRef to reference shared LocalBusiness @id", () => {
+    const out = buildService({
+      name: "Free Local SEO Audit",
+      description: "Free local SEO audit.",
+      url: "https://example.com/free-audit",
+      providerRef: "https://example.com/#localbusiness",
+    });
+    expect(out.provider).toEqual({
+      "@id": "https://example.com/#localbusiness",
+    });
+  });
+
+  it("falls back to inline Organization provider when providerRef is absent", () => {
+    const out = buildService({
+      name: "Standard Plan",
+      description: "Monthly retainer.",
+      url: "https://example.com/standard-plan",
+    });
+    expect(out.provider).toMatchObject({
+      "@type": "Organization",
+      name: BUSINESS.name,
+    });
+  });
+
+  it("overrides serviceType when supplied (free audit page-name divergence)", () => {
+    const out = buildService({
+      name: "Free Local SEO Audit",
+      description: "Free local SEO audit.",
+      url: "https://example.com/free-audit",
+      serviceType: "Local SEO Audit",
+    });
+    expect(out.serviceType).toBe("Local SEO Audit");
+    expect(out.name).toBe("Free Local SEO Audit");
+  });
+
+  it("defaults serviceType to name (plan-page backward compat)", () => {
+    const out = buildService({
+      name: "Standard Plan",
+      description: "Monthly retainer.",
+      url: "https://example.com/standard-plan",
+    });
+    expect(out.serviceType).toBe("Standard Plan");
+  });
+
+  it("emits one-shot Offer shape when `offer` is supplied (free audit price: \"0\")", () => {
+    const out = buildService({
+      name: "Free Local SEO Audit",
+      description: "Free local SEO audit.",
+      url: "https://example.com/free-audit",
+      offer: {
+        price: "0",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: "https://example.com/free-audit",
+      },
+    });
+    expect(out.offers).toEqual({
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: "https://example.com/free-audit",
+    });
+    // Crucially, the free-shape Offer does NOT carry a UnitPriceSpecification
+    // (free audits aren't monthly retainers).
+    expect(out.offers).not.toHaveProperty("priceSpecification");
+  });
+
+  it("`offer` takes precedence over `offerPrice` when both are supplied", () => {
+    const out = buildService({
+      name: "Free Local SEO Audit",
+      description: "Free local SEO audit.",
+      url: "https://example.com/free-audit",
+      offerPrice: { value: 1500, currency: "USD" },
+      offer: {
+        price: "0",
+        priceCurrency: "USD",
+      },
+    });
+    expect(out.offers).toMatchObject({ price: "0" });
+  });
 });

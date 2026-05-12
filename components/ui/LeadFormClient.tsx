@@ -271,7 +271,9 @@ export function LeadFormClient({ variant }: Props) {
                 Sending...
               </>
             ) : variant === "free-audit" ? (
-              "Request free audit"
+              // Step 7 dispatch (Frontend) locks this exact label — the page
+              // body advertises "Send my free audit request" near the form.
+              "Send my free audit request"
             ) : (
               "Send message"
             )}

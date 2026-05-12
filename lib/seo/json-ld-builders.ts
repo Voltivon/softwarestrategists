@@ -128,9 +128,19 @@ export function buildLocalBusiness(input: LocalBusinessJsonLdInput = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Service — emitted on /standard-plan, /premium-plan, and the three Tier 2
-// pillar pages. The `offers` block is optional (the Free Audit, for example,
-// has no monetary offer).
+// Service — emitted on /standard-plan, /premium-plan, the three Tier 2 pillar
+// pages, AND /free-audit. Field shape evolves additively:
+//
+//   - Original (plans): `offerPrice` emits a monthly UnitPriceSpecification.
+//   - /free-audit (Phase 1 Step 7): `offer` emits a one-shot Offer with
+//     `availability` + `url`; `providerRef` swaps the inline Organization
+//     provider for an `{ "@id": … }` reference to the shared LocalBusiness;
+//     `id` stamps a stable `@id` on the Service node itself; `serviceType`
+//     allows the schema-level service category to differ from the page title.
+//
+// All four are optional → existing /standard-plan etc. call sites stay
+// behavior-equivalent. Same additive pattern used for LocalBusiness `geo` and
+// `pageUrl` in Step 7 (see contact brief §10).
 // ---------------------------------------------------------------------------
 
 export type ServiceJsonLdInput = {
@@ -140,43 +150,95 @@ export type ServiceJsonLdInput = {
   url: string;
   /** Schema.org `priceRange` — e.g. "$$". Optional. */
   priceRange?: string;
-  /** If supplied, an Offer block is emitted. */
+  /**
+   * Original monthly-retainer Offer shape — emits a UnitPriceSpecification
+   * (`MONTHLY` unit). Used by /standard-plan and /premium-plan.
+   * Mutually-exclusive with `offer` below; if both supplied, `offer` wins.
+   */
   offerPrice?: { value: number; currency: "USD" };
+  /**
+   * One-shot Offer shape — emits price + priceCurrency + optional availability
+   * and per-Offer url. Used by /free-audit (`price: "0"`).
+   * `price` is a string per Google's preferred Offer format and to keep "0"
+   * distinguishable from "0.00" without floating-point ambiguity.
+   */
+  offer?: {
+    price: string;
+    priceCurrency: "USD";
+    availability?: string;
+    url?: string;
+  };
+  /**
+   * Stable schema.org `@id` for the Service node itself. Free Audit uses
+   * `${SITE_URL}/free-audit#service`. Optional — omit on plan pages that
+   * don't need cross-page entity referencing yet.
+   */
+  id?: string;
+  /**
+   * When set, `provider` becomes `{ "@id": providerRef }` — references the
+   * shared LocalBusiness `@id` (`${SITE_URL}/#localbusiness`) instead of
+   * inlining the Organization. Keeps Google's entity graph consolidated
+   * (one LocalBusiness, many Services that point at it). Optional — when
+   * omitted, the original inline-Organization provider is emitted.
+   */
+  providerRef?: string;
+  /**
+   * Schema.org `serviceType` override. Defaults to `name`. Used when the page
+   * `name` ("Free Local SEO Audit") differs from the canonical service
+   * category ("Local SEO Audit").
+   */
+  serviceType?: string;
 };
 
 export function buildService(input: ServiceJsonLdInput) {
+  const provider = input.providerRef
+    ? { "@id": input.providerRef }
+    : {
+        "@type": "Organization",
+        name: BUSINESS.name,
+        url: SITE_URL,
+      };
+
+  // `offer` (richer one-shot) takes precedence over the legacy `offerPrice`.
+  const offers = input.offer
+    ? {
+        "@type": "Offer",
+        price: input.offer.price,
+        priceCurrency: input.offer.priceCurrency,
+        ...(input.offer.availability
+          ? { availability: input.offer.availability }
+          : {}),
+        ...(input.offer.url ? { url: input.offer.url } : {}),
+      }
+    : input.offerPrice
+      ? {
+          "@type": "Offer",
+          price: input.offerPrice.value,
+          priceCurrency: input.offerPrice.currency,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: input.offerPrice.value,
+            priceCurrency: input.offerPrice.currency,
+            unitText: "MONTHLY",
+          },
+        }
+      : null;
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: input.name,
+    ...(input.id ? { "@id": input.id } : {}),
+    serviceType: input.serviceType ?? input.name,
     name: input.name,
     description: input.description,
     url: input.url,
-    provider: {
-      "@type": "Organization",
-      name: BUSINESS.name,
-      url: SITE_URL,
-    },
+    provider,
     areaServed: BUSINESS.serviceArea.map((city) => ({
       "@type": "City",
       name: city,
     })),
     ...(input.priceRange ? { priceRange: input.priceRange } : {}),
-    ...(input.offerPrice
-      ? {
-          offers: {
-            "@type": "Offer",
-            price: input.offerPrice.value,
-            priceCurrency: input.offerPrice.currency,
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              price: input.offerPrice.value,
-              priceCurrency: input.offerPrice.currency,
-              unitText: "MONTHLY",
-            },
-          },
-        }
-      : {}),
+    ...(offers ? { offers } : {}),
   } as const;
 }
 
