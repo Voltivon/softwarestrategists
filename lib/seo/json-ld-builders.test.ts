@@ -118,6 +118,47 @@ describe("buildLocalBusiness", () => {
     });
     expect(out).not.toHaveProperty("aggregateRating");
   });
+
+  // Shared @id strategy — contact brief §10. Both / and /contact must emit
+  // the same `@id` so Google treats them as one entity. The `url` field
+  // differs per page; the `@id` does not. Tests pin both behaviors.
+  it("emits a stable shared @id regardless of caller (homepage + contact same entity)", () => {
+    const homepageEmission = buildLocalBusiness({
+      geo: { latitude: 34.0556, longitude: -117.1825 },
+    });
+    const contactEmission = buildLocalBusiness({
+      geo: { latitude: 34.0556, longitude: -117.1825 },
+      pageUrl: "/contact",
+    });
+
+    expect(homepageEmission["@id"]).toBeDefined();
+    expect(homepageEmission["@id"]).toMatch(/\/#localbusiness$/);
+    // Stable across every call site — the whole point of the shared @id.
+    expect(contactEmission["@id"]).toBe(homepageEmission["@id"]);
+  });
+
+  it("defaults `url` to site root when no pageUrl is supplied (homepage call site preserved)", () => {
+    const out = buildLocalBusiness();
+    // Backward compat — the existing homepage call site does NOT pass
+    // pageUrl, so its `url` field must remain the site root.
+    expect(out.url).not.toMatch(/\/contact$/);
+    // And it must not be the bare `@id` either.
+    expect(out.url).not.toMatch(/#localbusiness$/);
+  });
+
+  it("overrides `url` per page when pageUrl is supplied (e.g. /contact)", () => {
+    const out = buildLocalBusiness({ pageUrl: "/contact" });
+    expect(out.url).toMatch(/\/contact$/);
+    // @id is still the shared hash-anchor — NOT the per-page URL.
+    expect(out["@id"]).not.toBe(out.url);
+    expect(out["@id"]).toMatch(/#localbusiness$/);
+  });
+
+  it("normalizes pageUrl whether or not it has a leading slash", () => {
+    const withSlash = buildLocalBusiness({ pageUrl: "/contact" });
+    const withoutSlash = buildLocalBusiness({ pageUrl: "contact" });
+    expect(withoutSlash.url).toBe(withSlash.url);
+  });
 });
 
 describe("buildFaqPage", () => {

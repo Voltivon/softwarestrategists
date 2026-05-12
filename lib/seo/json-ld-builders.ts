@@ -44,24 +44,59 @@ export function buildOrganization() {
 // ProfessionalService (marketing agencies are a `ProfessionalService`
 // subclass; both validate).
 //
+// Shared `@id` strategy (contact brief §10): both / and /contact emit the
+// SAME `@id` (`${SITE_URL}/#localbusiness`). Schema.org `@id` is the entity
+// identifier — using a shared `@id` tells Google "these two JSON-LD blocks
+// describe the same business entity," consolidating local-SEO signal. The
+// per-page `url` field differs (homepage = site root, /contact = /contact)
+// because `url` advertises where the entity is rendered, while `@id` is
+// stable across pages. Distinct `@id`s would create duplicate-entity noise.
+//
 // Optional `geo` parameter — Phase 1 Step 7 (homepage) passes the downtown
 // Redlands coordinate (34.0556, -117.1825) so Google has a GeoCoordinates
-// anchor to attach to the homepage's LocalBusiness emission. /contact omits
-// `geo` (caller passes nothing) — the address block is sufficient there. Per
-// CLAUDE.md §4 honesty rule, we only pass coordinates that match the GBP
-// service-area centroid; no fabricated precision.
+// anchor. /contact also passes it per contact brief §7 + §11 (matches the
+// `<GBPMap />` center). Per CLAUDE.md §4 honesty rule, we only pass
+// coordinates that match the GBP service-area centroid; no fabricated
+// precision.
+//
+// Optional `pageUrl` parameter — per-page `url` field override. Pass a
+// path-relative value like `/contact` and we prefix `SITE_URL`. Pass nothing
+// and `url` defaults to `SITE_URL` (homepage behavior — backward compatible
+// with the existing /  call site).
 // ---------------------------------------------------------------------------
 
 export type LocalBusinessJsonLdInput = {
   geo?: { latitude: number; longitude: number };
+  /**
+   * Page-relative path (e.g. "/contact") whose absolute URL should be the
+   * `url` field on this LocalBusiness emission. Default = site root.
+   * The shared `@id` (`${SITE_URL}/#localbusiness`) is unaffected.
+   */
+  pageUrl?: string;
 };
+
+/** Stable schema.org `@id` shared across every page that emits
+ *  LocalBusiness. Hash-anchor pattern lets multiple pages reference the same
+ *  entity without colliding with their own canonical URLs. */
+function buildLocalBusinessId() {
+  return `${SITE_URL}/#localbusiness`;
+}
+
+function buildLocalBusinessUrl(pageUrl?: string) {
+  if (!pageUrl) return SITE_URL;
+  // Allow callers to pass "/contact" or "contact" — normalize either to an
+  // absolute URL against SITE_URL.
+  const path = pageUrl.startsWith("/") ? pageUrl : `/${pageUrl}`;
+  return `${SITE_URL}${path}`;
+}
 
 export function buildLocalBusiness(input: LocalBusinessJsonLdInput = {}) {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": buildLocalBusinessId(),
     name: BUSINESS.name,
-    url: SITE_URL,
+    url: buildLocalBusinessUrl(input.pageUrl),
     telephone: BUSINESS.telephone,
     email: BUSINESS.email,
     address: {
