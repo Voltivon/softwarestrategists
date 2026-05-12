@@ -1,0 +1,175 @@
+/* PricingComparisonTable — token references resolve against globals.css @theme.
+   Desktop = 3-column table; mobile (<640px) collapses to two stacked card-style
+   panels (one per plan) with the same feature rows. */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--color-fg);
+}
+
+/* ---------- Desktop table (≥640px) ---------- */
+
+.tableWrap {
+  /* Hidden on mobile — .cards takes over. */
+  display: none;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .tableWrap {
+    display: block;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  color: var(--color-fg);
+  background: var(--color-surface);
+}
+
+.theadRow {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.theadRow th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.theadRow th.planCell {
+  color: var(--color-fg);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+}
+
+.theadRow th.planCellFeatured {
+  color: var(--color-accent);
+}
+
+.row {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.rowLabel {
+  padding: 0.875rem 1.25rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  /* Long feature labels — wrap clean. */
+  overflow-wrap: break-word;
+  width: 40%;
+}
+
+.rowCell {
+  padding: 0.875rem 1.25rem;
+  text-align: center;
+  color: var(--color-fg);
+  vertical-align: middle;
+}
+
+.checkIcon,
+.dashIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkIcon {
+  color: var(--color-accent);
+}
+
+.dashIcon {
+  color: var(--color-muted);
+}
+
+/* ---------- Mobile cards (<640px) ---------- */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .cards {
+    display: none;
+  }
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 1.25rem;
+}
+
+.cardFeatured {
+  border-color: var(--color-accent);
+  border-left-width: 4px;
+}
+
+.cardTitle {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+}
+
+.cardTitleFeatured {
+  color: var(--color-accent);
+}
+
+.cardList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  font-size: 0.9375rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cardItem:last-child {
+  border-bottom: 0;
+}
+
+.cardItemLabel {
+  color: var(--color-fg);
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.cardItemValue {
+  flex-shrink: 0;
+  text-align: right;
+}

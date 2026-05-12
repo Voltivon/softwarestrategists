@@ -52,6 +52,16 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
  *   - connect-src https://www.googletagmanager.com
  *                                              — GTM container fetch
  *
+ *   - frame-src https://www.google.com        — Google Maps embed used by the
+ *                                                <GBPMap> component on /contact
+ *                                                and (potentially) /. Added in
+ *                                                Phase 1 Step 5. Scoped to the
+ *                                                single origin Google's Maps
+ *                                                embed endpoint serves from —
+ *                                                do not broaden to *.google.com
+ *                                                until a second Google embed
+ *                                                property (e.g. YouTube) ships.
+ *
  *   - frame-ancestors 'none'                  — disallow embedding (belt + braces
  *                                                with X-Frame-Options: DENY)
  *   - base-uri 'self'                         — block <base> hijacking
@@ -63,7 +73,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
  *                                                (no <object>/<embed> on the site)
  *
  * Not included (intentional YAGNI — revisit per phase):
- *   - frame-src — no embeds (YouTube/Vimeo/maps) yet
  *   - report-uri / report-to — no reporting endpoint yet
  *   - 'unsafe-eval' — Next.js production build doesn't need it; if dev HMR
  *                     complains, that's a dev-only concern, not a prod risk
@@ -76,6 +85,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
   "font-src 'self'",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "frame-src https://www.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

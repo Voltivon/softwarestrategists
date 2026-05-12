@@ -1,0 +1,113 @@
+/* FAQ accordion — token references resolve against globals.css @theme.
+   Built on <details>/<summary> so the accordion works without JavaScript. */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.heading {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-fg);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.details {
+  /* <details> is a block element; no extra styling needed at the container.
+     The summary is the click/keyboard target. */
+}
+
+.summary {
+  /* Reset default disclosure triangle in all browsers. */
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-fg);
+  /* So long single-word questions wrap on narrow viewports. CLAUDE.md §10. */
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  /* Larger tap target on mobile — at least 44×44px combined with the
+     vertical padding above. */
+  min-height: 44px;
+  transition: color 150ms ease;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover,
+.summary:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+}
+
+.summary:focus-visible {
+  /* Use a left-border accent for focus instead of the global ring to keep
+     the row layout clean; ring would offset the row. */
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  padding-left: 0.75rem;
+}
+
+.question {
+  flex: 1;
+  min-width: 0;
+}
+
+.chevron {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  transition: transform 200ms ease;
+  margin-top: 0.25rem;
+}
+
+/* When the <details> is open, rotate the chevron 180°. */
+.details[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.answer {
+  padding: 0 0 1.25rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+  max-width: 70ch;
+  /* Long URLs in answers — wrap clean. */
+  overflow-wrap: anywhere;
+}
+
+.answer p {
+  margin: 0 0 0.75rem;
+}
+
+.answer p:last-child {
+  margin-bottom: 0;
+}

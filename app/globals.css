@@ -1,6 +1,15 @@
 /* Tailwind v4 — CSS-first config. All design tokens live in the @theme block. */
 @import "tailwindcss";
 
+/* Exclude documentation markdown from Tailwind's class-candidate scan. The
+   build plan markdown contains literal strings like `bg-[var(--color-*)]`
+   that Tailwind v4 would otherwise pick up as a class candidate and emit
+   warnings for. CLAUDE.md / docs/ are content, not source. */
+@source not "../docs/**/*";
+@source not "../CLAUDE.md";
+@source not "../AGENT_WORKFLOW.md";
+@source not "../README.md";
+
 @theme {
   /* Brand colors (locked — CLAUDE.md §0) */
   --color-accent: #39ff14;
