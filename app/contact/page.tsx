@@ -44,10 +44,11 @@ import { BUSINESS } from "@/lib/business";
 
 const PAGE_TITLE =
   "Contact SoftwareStrategists · Marketing Agency Redlands CA"; // 58 chars
-const PAGE_DESCRIPTION =
-  "Contact SoftwareStrategists — marketing and AI automation agency in Redlands, CA. Serving the Inland Empire. Send a message or call 909-601-1475 today."; // 151 chars
-const OG_DESCRIPTION =
-  "Send a message or call 909-601-1475. SoftwareStrategists is the Inland Empire's marketing and AI automation agency — serving Redlands, San Bernardino, Loma Linda, Yucaipa, and Highland."; // 189 chars
+// Phone + email interpolate from lib/business.ts so any future NAP change in
+// CLAUDE.md §0 propagates to metadata without a second hand-edit
+// (Code Reviewer single-source-of-truth cleanup, post-Step-9 audit).
+const PAGE_DESCRIPTION = `Contact SoftwareStrategists — marketing and AI automation agency in Redlands, CA. Serving the Inland Empire. Send a message or call ${BUSINESS.telephoneDisplay} today.`; // 151 chars
+const OG_DESCRIPTION = `Send a message or call ${BUSINESS.telephoneDisplay}. SoftwareStrategists is the Inland Empire's marketing and AI automation agency — serving Redlands, San Bernardino, Loma Linda, Yucaipa, and Highland.`; // 189 chars
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -85,13 +86,11 @@ const FAQ_ITEMS: FAQItemData[] = [
   },
   {
     question: "What information should I include when I reach out?",
-    answer:
-      "The more context you share, the more useful our reply. Helpful details: your business name, your website (if you have one), the main thing you're trying to fix or grow, your current marketing budget (rough range is fine), and the best way to reach you. If you'd rather talk first, call 909-601-1475.",
+    answer: `The more context you share, the more useful our reply. Helpful details: your business name, your website (if you have one), the main thing you're trying to fix or grow, your current marketing budget (rough range is fine), and the best way to reach you. If you'd rather talk first, call ${BUSINESS.telephoneDisplay}.`,
   },
   {
     question: "Can I just call instead of using the form?",
-    answer:
-      "Yes. Call 909-601-1475 or email contact@softwarestrategists.com. The form is the fastest way to give us context up front, but calls and emails reach the same team.",
+    answer: `Yes. Call ${BUSINESS.telephoneDisplay} or email ${BUSINESS.email}. The form is the fastest way to give us context up front, but calls and emails reach the same team.`,
   },
 ];
 
