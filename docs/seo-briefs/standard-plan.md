@@ -150,8 +150,8 @@ Two competitor plan pages parsed (`on_page_content_parsing`).
 *(57 chars — verified)*
 
 ### `<meta name="description">` (140–160 chars)
-`The Standard plan from SoftwareStrategists — $1,500/mo, month-to-month marketing and AI automation for Inland Empire small businesses. See what's included.`
-*(155 chars — verified)*
+`Standard plan from SoftwareStrategists — $1,500/mo platform with live GBP dashboard, lead inbox, review queue, content scheduling, and monthly strategy.`
+*(152 chars — verified)*
 
 ### `<h1>` (single, ≤70 chars)
 `Standard Plan — $1,500/mo`
@@ -180,35 +180,68 @@ Two competitor plan pages parsed (`on_page_content_parsing`).
    - Primary → `/free-audit`. Secondary → `/premium-plan` ("Need more? See the Premium plan.")
 
 ### Word count target
-**280–380 words** total visible body copy (bullet content + step list + FAQ counted; price + h1 not counted).
+**500–700 words** total visible body copy (revised upward from 280-380 to accommodate the 21-bullet product spec — bullets average 4-10 words each plus category headings; price + h1 not counted).
 
-### 6.5 — Proposed "What's included" bullets — FLAGGED FOR HUMAN CEO REVIEW
+### 6.5 — "What's included" bullets — HUMAN CEO LOCKED (2026-05-12)
 
-**Operational defensibility flag — Human CEO must confirm we can deliver each bullet for $1,500/mo before publish.** Bullets reflect the three service pillars (AI Automation, Local SEO, Full-Service Marketing) per dispatch authority.
+**Human CEO replaced the SEO Agent's 7 generic retainer bullets with this 21-item product spec.** The Standard plan is a real platform offering, not a thin agency retainer — it ships a live dashboard, lead inbox, review queue, GBP shield, and on-site SEO audit panel alongside the human services. Frontend MUST group bullets into the categories below to avoid a wall-of-21-bullets layout.
 
-1. **Google Business Profile management** — monthly optimization, posts, and review responses for one GBP location.
-2. **Local SEO baseline** — on-page SEO for up to 5 pages, monthly local citation work, monthly tracking of 5 local keywords.
-3. **One AI workflow built and managed** — one automation in your business (lead intake, follow-up, scheduling, or customer support).
-4. **Content production** — 2 pieces of original content per month (blog post, location page, or service page).
-5. **Monthly reporting** — a one-page report showing what we did, what changed, and what's next.
-6. **Monthly strategy call** — 30 minutes per month with the people doing the work, not an account manager.
-7. **Month-to-month, no long contract** — you renew by getting value, not by signing paper.
+**Visual treatment for Frontend:**
+- Group into 5 categories (headings shown). Each category is a small subsection with its own header + bulleted list. **Headings can be small uppercase tracking-wide labels (matching the legacy site's section-eyebrow style)**, NOT h3s (would break the h1→h2 hierarchy on a single page).
+- Desktop: optionally 2-column layout for the grouped bullets to keep the page from feeling tall.
+- Mobile: single column, grouped vertically.
 
-**Operationally tighter alternative (6 bullets):** drop #6 if a monthly call is harder to commit to at $1,500/mo than monthly written reporting. Default keeps #6 because it's the clearest counter-positioning vs. "an account manager three layers from execution" (homepage FAQ #5).
+#### Category A — GBP & Local SEO (9 bullets)
+
+1. Live GBP performance dashboard
+2. Keyword rank tracking (top 5)
+3. 7×7 geo-grid heatmap
+4. Q&A monitoring with alerts
+5. Citation & NAP scorecard
+6. GBP Shield (listing change alerts)
+7. On-site SEO audit panel
+8. Schema markup health check
+9. Competitor rank tracking
+
+#### Category B — Lead Management (3 bullets)
+
+10. Universal lead inbox (calls, GBP messages, forms)
+11. Lead status pipeline
+12. Call tracking with dynamic phone numbers
+
+#### Category C — Review Management (5 bullets)
+
+13. Review monitoring & response queue
+14. AI-drafted review responses (manager-approved)
+15. Manager approval required for negative reviews
+16. Automated review request system
+17. Spam review flagging & dispute tracker
+
+#### Category D — Content (2 bullets)
+
+18. Post scheduler (8/month)
+19. Photo/video library (10–15/month refresh)
+
+#### Category E — Reporting & Strategy (2 bullets)
+
+20. Monthly performance report (PDF)
+21. Monthly strategy calls + notes
+
+**Note for Frontend:** keep bullet phrasing exactly as the Human CEO supplied — these are product-feature names that map to actual platform capabilities. Do not paraphrase, expand, or "improve" them. If a bullet benefits from a 6-12 word inline tooltip/clarification (e.g., "7×7 geo-grid heatmap — covers ~49 grid points across the Inland Empire"), Frontend may add it, but the bullet label stays verbatim.
 
 ### FAQ section — 4 Q&A pairs (PAA + cross-tier comparison)
 
 1. **Q:** *How is the Standard plan different from the Premium plan?*
-   **A draft:** Standard is the marketing baseline — one GBP location, two pieces of content a month, one AI workflow, and 5 local keywords tracked. Premium gives you everything in Standard, plus more content, more keyword coverage, additional AI workflows, and faster turnaround. If you're a single-location business getting started with structured marketing, Standard is usually the right place to start. (See `/premium-plan` for the full comparison.)
+   **A draft:** Standard gives you the full local-SEO + reviews + reporting platform: live GBP dashboard, lead inbox, review queue, content scheduling, monthly strategy calls. Premium adds the custom website (built, hosted, and maintained by us), advanced lead-capture and booking tools, CRM integrations (Housecall Pro, Jobber, ServiceTitan), multi-location support, and a priority 24-hour SLA. If you already have a working website and want the local-SEO and reputation engine running underneath it, Standard is usually the right place to start. (See `/premium-plan` for the full comparison.)
 
 2. **Q:** *What if I outgrow the Standard plan?*
-   **A draft:** Move up to Premium whenever the workload outgrows the baseline. There's no upgrade fee and no contract renegotiation — we adjust the monthly invoice starting the next billing cycle.
+   **A draft:** Move up to Premium whenever you need a custom website, booking tools, CRM integration, or multi-location support. There's no upgrade fee and no contract renegotiation — we adjust the monthly invoice starting the next billing cycle.
 
 3. **Q:** *Is there a contract?*
    **A draft:** No. Standard is month-to-month. We earn the next month by delivering the current one.
 
 4. **Q:** *What happens in month one?*
-   **A draft:** Setup. We optimize your Google Business Profile, set up tracking, build the AI workflow, and ship the first content piece. By the end of month one, the baseline is running. Month two onward is execution and improvement.
+   **A draft:** Setup. We get the dashboard live, port your Google Business Profile into the management queue, set up call tracking with dynamic numbers, configure the review system, and audit your on-site SEO. By the end of month one, the platform is running and the first monthly report is in your inbox. Month two onward is execution and improvement.
 
 ---
 
@@ -221,7 +254,7 @@ Uses the existing `buildService()` signature (`lib/seo/json-ld-builders.ts`) wit
 - `@id`: `https://www.softwarestrategists.com/standard-plan#service`
 - `name`: `Standard Plan`
 - `serviceType`: `Marketing Retainer` (`serviceType` override per builder; differs from page name)
-- `description`: "A month-to-month marketing and AI automation retainer for Inland Empire small businesses — Google Business Profile management, local SEO baseline, one AI workflow, content production, and clear monthly reporting."
+- `description`: "A month-to-month local-SEO and reputation platform for Inland Empire small businesses — live GBP dashboard, lead inbox, review queue, content scheduling, on-site SEO audit panel, and monthly strategy calls."
 - `provider`: `{ "@id": "https://www.softwarestrategists.com/#localbusiness" }` via `providerRef` parameter
 - `areaServed`: handled by builder (5 cities)
 - `offerPrice`: `{ value: 1500, currency: "USD" }` — builder emits `Offer` + nested `UnitPriceSpecification` with `unitText: "MONTHLY"`
@@ -262,7 +295,7 @@ Plain text in hero subhead ("Inland Empire small businesses") + optional list me
 ## 9. Open Graph / Twitter
 
 - **og:title** (≤60 chars): `Standard Plan · $1,500/mo Marketing & AI Automation` *(51 chars)*
-- **og:description** (≤200 chars): `Month-to-month marketing and AI automation for Inland Empire small businesses — $1,500/mo. Local SEO, content, GBP management, and one AI workflow. See what's included.` *(168 chars)*
+- **og:description** (≤200 chars): `$1,500/mo platform for Inland Empire small businesses — live GBP dashboard, lead inbox with call tracking, AI-drafted review responses, content scheduler, monthly strategy calls. Month-to-month.` *(195 chars)*
 - **og:image**: Reuse homepage OG image; consider dedicated card with "$1,500/mo" visible if Phase 1 polish adds time.
 - **og:url**: `${NEXT_PUBLIC_SITE_URL}/standard-plan`
 - **og:type**: `website`

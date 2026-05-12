@@ -97,8 +97,8 @@
 *(56 chars — verified)*
 
 ### `<meta name="description">` (140–160 chars)
-`The Premium plan from SoftwareStrategists — $3,000/mo. Everything in Standard, plus more content, more keywords, faster turnaround, and dedicated support.`
-*(154 chars — verified)*
+`The Premium plan from SoftwareStrategists — $3,000/mo. Custom website, lead capture, self-booking, CRM integrations, multi-location, 24-hour SLA.`
+*(146 chars — verified)*
 
 ### `<h1>` (single, ≤70 chars)
 `Premium Plan — $3,000/mo`
@@ -125,43 +125,71 @@
    - Primary → `/free-audit`. Secondary → `/standard-plan` ("Looking for the baseline? See the Standard plan.")
 
 ### Word count target
-**280–380 words** (parallel to Standard; bullets are shorter because of carry-over framing).
+**500–750 words** (revised upward from 280-380 to accommodate the 23 incremental bullets — bullets average 4-10 words each plus category headings + the "Everything in Standard" link callout).
 
-### 6.5 — Proposed "What's included" incremental bullets — FLAGGED FOR HUMAN CEO REVIEW
+### 6.5 — "What's included" incremental bullets — HUMAN CEO LOCKED (2026-05-12)
 
-**Header: "Everything in the Standard plan, plus:"** (visible on page). Then 5–7 bullets describing the incremental value.
+**Human CEO replaced the SEO Agent's 7 incremental bullets with this 24-item product spec (bullet 1 = "Everything in Standard," followed by 23 Premium-only bullets).** Premium is a meaningfully different product from Standard — it adds a custom-built website, advanced lead capture + booking, CRM integrations, and multi-location support, on top of everything Standard delivers.
 
-**Operational defensibility flag — Human CEO must confirm Premium can deliver each delta vs. Standard.**
+**Visual treatment for Frontend:**
+- Lead with a prominent callout: **"Everything in the Standard plan, plus:"** linking to `/standard-plan` (do not re-list the 21 Standard bullets — that's what the link is for).
+- Group the 23 Premium-only bullets into 5 categories (headings shown). Same eyebrow-label treatment as Standard (small uppercase tracking-wide labels, NOT h3s — protects single-h1-and-h2s page hierarchy).
+- Desktop: 2-column layout for the grouped bullets.
+- Mobile: single column, grouped vertically.
+- Keep bullet phrasing exactly as the Human CEO supplied. Frontend may add 6-12 word inline clarifications where useful (e.g., "Calendar sync — Google, Housecall Pro, Jobber, ServiceTitan") but label text stays verbatim.
 
-1. **More content** — 4 pieces of original content per month (vs. 2 in Standard).
-2. **More keywords tracked** — up to 15 local keywords (vs. 5 in Standard).
-3. **A second AI workflow** — one additional automation in your business (total of 2 vs. Standard's 1).
-4. **Up to 3 GBP locations managed** — for multi-location businesses (vs. Standard's 1).
-5. **Priority turnaround** — setup completes in ~2 weeks; ad-hoc requests answered within one business day.
-6. **Bi-weekly strategy call** — 30 minutes every two weeks instead of monthly.
-7. **Coverage of an additional service area** — we expand local SEO targeting beyond a single city (e.g., Redlands + Yucaipa + Highland), instead of one primary city.
+#### Carry-over callout
 
-**Defensibility notes:**
-- Bullet 1 (4 pieces vs. 2) — operational delta of 2 extra pieces/mo. Reasonable for the $1,500 price delta. Confirm.
-- Bullet 2 (15 vs. 5 keywords) — 3× the tracking; same DataForSEO underlying data, so cost delta is small. Defensible.
-- Bullet 3 (2 vs. 1 AI workflow) — second workflow is double the AI scope. **Confirm operational fit.**
-- Bullet 4 (3 vs. 1 GBP) — only matters for multi-location clients. **Confirm willingness to scope multi-location at $3,000.**
-- Bullet 5 (priority turnaround) — defensibly the strongest differentiator. Requires capacity. **Confirm SLA.**
-- Bullet 6 (bi-weekly vs. monthly call) — small operational lift; defensible.
-- Bullet 7 (additional service area) — natural for businesses serving multiple Inland Empire cities. **Confirm willingness to extend local SEO across cities at $3,000.**
+1. **Everything in the [Standard plan](/standard-plan)** — full local-SEO + reputation + content platform from the $1,500/mo tier carries into Premium.
 
-**Operationally tighter alternative (5 bullets):** if Human CEO wants a leaner Premium, drop bullets 4 and 7 (those imply multi-location ops). Keep 1, 2, 3, 5, 6.
+#### Category A — Website (5 bullets)
+
+2. Custom website (built, hosted, maintained by us)
+3. 10 minor website edits/month included
+4. Edit request system with quota meter
+5. Stage-then-publish workflow + version history
+6. Geo-targeted landing pages (4/quarter)
+
+#### Category B — Lead Capture & Booking (7 bullets)
+
+7. Smart Lead Capture form widget
+8. Instant business notifications (SMS / email / push, configurable)
+9. Auto-Reply mode (typical hours + callback promise)
+10. Self-Booking mode (Calendly-style live calendar)
+11. Calendar sync (Google / Housecall Pro / Jobber / ServiceTitan)
+12. Manual availability mode (no calendar required)
+13. "How did you hear about us?" attribution field
+
+#### Category C — Strategy & Service (4 bullets)
+
+14. Bi-weekly strategy calls
+15. Priority 24-hour SLA queue
+16. Quarterly business review (QBR) module
+17. Dedicated account strategist
+
+#### Category D — Integrations (3 bullets)
+
+18. Yelp integration (read-only API)
+19. BBB integration (email parsing)
+20. CRM integrations (Housecall Pro / Jobber / ServiceTitan)
+
+#### Category E — Scale & Analytics (4 bullets)
+
+21. Multi-location support
+22. Revenue attribution loop (3-tier confidence model)
+23. Dashboard view toggle (single number or 3-tier breakdown)
+24. Website health monitoring (uptime, speed, broken links, SSL)
 
 ### FAQ section — 4 Q&A pairs
 
 1. **Q:** *What makes Premium different from Standard?*
-   **A draft:** Premium is the same engine running harder. You get everything in Standard — GBP management, local SEO, the AI workflow, content, monthly reporting — plus more content (4 pieces vs. 2), more keywords tracked (15 vs. 5), a second AI workflow, faster turnaround, and bi-weekly strategy calls instead of monthly. If your business is growing past what a single-location, single-workflow baseline can handle, Premium is the next step. (See `/standard-plan` for the baseline.)
+   **A draft:** Premium adds the parts of your business that sit upstream and downstream of the dashboard. Standard runs the local-SEO + reputation + content engine. Premium adds the website itself (built, hosted, and maintained by us with 10 edits a month included), the lead capture and booking layer (smart form widget, auto-reply, self-booking, calendar sync), CRM integrations into Housecall Pro / Jobber / ServiceTitan, multi-location support, and a priority 24-hour SLA. If you need the whole stack — site, leads, bookings, reviews, rankings, all under one roof — Premium is built for that. (See `/standard-plan` for the baseline.)
 
 2. **Q:** *Who is the Premium plan for?*
-   **A draft:** Two kinds of businesses: (1) ones that already have local marketing handled and want to scale — more keywords, more content, more channels — and (2) multi-location service businesses where one GBP isn't enough. If you're a single-location starter, the Standard plan is usually the right place to begin.
+   **A draft:** Service businesses that want a single roof for the whole funnel. The most common fit is a multi-location field-service operation (HVAC, plumbing, electrical, roofing) running Housecall Pro, Jobber, or ServiceTitan, where the website, booking layer, and CRM all need to talk to each other. Premium is also a fit for single-location businesses that don't want to manage their own website and want booking + lead-routing built in. If you already have a website you love and just want the local-SEO engine running underneath it, the Standard plan is usually the right place to begin.
 
 3. **Q:** *Can I upgrade from Standard to Premium later?*
-   **A draft:** Yes. Upgrade or downgrade anytime — no upgrade fee, no contract change, no renegotiation. We adjust the monthly invoice starting the next billing cycle.
+   **A draft:** Yes. Upgrade or downgrade anytime — no upgrade fee, no contract change, no renegotiation. We adjust the monthly invoice starting the next billing cycle. If you upgrade, we kick off the website build and integrations the same week.
 
 4. **Q:** *Is there a contract?*
    **A draft:** No. Premium is month-to-month, same as Standard. We earn the next month by delivering the current one.
@@ -177,7 +205,7 @@ Same builder signature as Standard, with the $3,000 price.
 - `@id`: `https://www.softwarestrategists.com/premium-plan#service`
 - `name`: `Premium Plan`
 - `serviceType`: `Marketing Retainer`
-- `description`: "A premium-tier monthly marketing and AI automation retainer for growing Inland Empire businesses — everything in the Standard plan plus expanded content production, multiple AI workflows, multi-location GBP management, and priority turnaround."
+- `description`: "A premium-tier monthly platform for growing Inland Empire service businesses — everything in the Standard plan plus a custom-built website (hosted and maintained by us), smart lead capture and self-booking, CRM integrations (Housecall Pro, Jobber, ServiceTitan), multi-location support, and a priority 24-hour SLA."
 - `provider`: `{ "@id": "https://www.softwarestrategists.com/#localbusiness" }` via `providerRef`
 - `areaServed`: handled by builder (5 cities)
 - `offerPrice`: `{ value: 3000, currency: "USD" }` → emits `Offer` + `UnitPriceSpecification` `unitText: "MONTHLY"`
@@ -217,7 +245,7 @@ Plain text in hero subhead + bullet 7. No links (Phase 3).
 ## 9. Open Graph / Twitter
 
 - **og:title** (≤60 chars): `Premium Plan · $3,000/mo Marketing & AI Automation` *(50 chars)*
-- **og:description** (≤200 chars): `Everything in Standard, plus more content, more keywords, additional AI workflows, multi-location GBP management, and priority turnaround. $3,000/mo, month-to-month.` *(168 chars)*
+- **og:description** (≤200 chars): `Everything in Standard, plus a custom website, lead capture, self-booking, CRM integrations (Housecall Pro / Jobber / ServiceTitan), multi-location, and a priority 24-hour SLA. $3,000/mo.` *(190 chars)*
 - **og:image**: Reuse homepage OG image; consider a dedicated card with "$3,000/mo" if Phase 1 polish adds time.
 - **og:url**: `${NEXT_PUBLIC_SITE_URL}/premium-plan`
 - **og:type**: `website`
