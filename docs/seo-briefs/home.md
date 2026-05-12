@@ -188,8 +188,8 @@ Source: `dataforseo_labs_search_intent` for all 5 evaluated primary candidates.
 `app/page.tsx` (Next.js App Router home convention — do NOT rename per CLAUDE.md §10 carry-over)
 
 ### `<title>` (≤60 chars, brand-suffixed)
-`Marketing & AI Automation Agency · Inland Empire | SoftwareStrategists`
-*(59 chars)*
+`Marketing & AI Agency · Inland Empire | SoftwareStrategists`
+*(57 chars — Human CEO override 2026-05-12: brief's original draft `Marketing & AI Automation Agency · Inland Empire | SoftwareStrategists` was 70 chars, over CLAUDE.md §4 cap. Final title drops "Automation" from the `<title>` element only; OG title and body copy keep "AI Automation" intact.)*
 
 ### `<meta name="description">` (140–160 chars)
 `SoftwareStrategists is the Inland Empire's marketing and AI automation agency — local SEO, AI workflows, and full-service growth for Redlands SMBs.`

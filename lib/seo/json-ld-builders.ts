@@ -40,12 +40,23 @@ export function buildOrganization() {
 }
 
 // ---------------------------------------------------------------------------
-// LocalBusiness — emitted on /contact. Declares both LocalBusiness and
+// LocalBusiness — emitted on /contact and /. Declares both LocalBusiness and
 // ProfessionalService (marketing agencies are a `ProfessionalService`
 // subclass; both validate).
+//
+// Optional `geo` parameter — Phase 1 Step 7 (homepage) passes the downtown
+// Redlands coordinate (34.0556, -117.1825) so Google has a GeoCoordinates
+// anchor to attach to the homepage's LocalBusiness emission. /contact omits
+// `geo` (caller passes nothing) — the address block is sufficient there. Per
+// CLAUDE.md §4 honesty rule, we only pass coordinates that match the GBP
+// service-area centroid; no fabricated precision.
 // ---------------------------------------------------------------------------
 
-export function buildLocalBusiness() {
+export type LocalBusinessJsonLdInput = {
+  geo?: { latitude: number; longitude: number };
+};
+
+export function buildLocalBusiness(input: LocalBusinessJsonLdInput = {}) {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
@@ -64,9 +75,20 @@ export function buildLocalBusiness() {
       "@type": "City",
       name: city,
     })),
+    ...(input.geo
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: input.geo.latitude,
+            longitude: input.geo.longitude,
+          },
+        }
+      : {}),
     sameAs: [BUSINESS.gbpUrl, ...BUSINESS.sameAs],
     // openingHours intentionally omitted (AI CEO call #1) — Human CEO has not
     // confirmed hours; inventing them violates CLAUDE.md §4 honesty rule.
+    // aggregateRating intentionally omitted — 0 verified Google reviews
+    // (brief §7); fabricating violates CLAUDE.md §4.
   } as const;
 }
 

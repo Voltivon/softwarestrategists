@@ -94,6 +94,30 @@ describe("buildLocalBusiness", () => {
     expect(out.address.addressLocality).toBe("Redlands");
     expect(out.address.addressRegion).toBe("CA");
   });
+
+  it("omits geo by default (parameterless call — /contact usage)", () => {
+    const out = buildLocalBusiness();
+    expect(out).not.toHaveProperty("geo");
+  });
+
+  it("emits GeoCoordinates when geo is supplied (/ homepage usage)", () => {
+    // Downtown Redlands centroid from brief §7.
+    const out = buildLocalBusiness({
+      geo: { latitude: 34.0556, longitude: -117.1825 },
+    });
+    expect(out.geo).toEqual({
+      "@type": "GeoCoordinates",
+      latitude: 34.0556,
+      longitude: -117.1825,
+    });
+  });
+
+  it("does not emit aggregateRating (0 verified reviews — honesty rule)", () => {
+    const out = buildLocalBusiness({
+      geo: { latitude: 34.0556, longitude: -117.1825 },
+    });
+    expect(out).not.toHaveProperty("aggregateRating");
+  });
 });
 
 describe("buildFaqPage", () => {
