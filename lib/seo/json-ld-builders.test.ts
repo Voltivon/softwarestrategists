@@ -192,6 +192,43 @@ describe("buildService", () => {
     });
   });
 
+  // Plan-page lockfile: $1,500/mo + $3,000/mo Standard/Premium emissions MUST
+  // carry a nested UnitPriceSpecification with `unitText: "MONTHLY"` so the
+  // Service emits a monthly retainer (not a one-shot purchase). Two pages
+  // depend on this exact shape — pinning it here prevents a future builder
+  // refactor from silently dropping the recurring-price signal.
+  it("emits nested UnitPriceSpecification with unitText: MONTHLY for plan pages", () => {
+    const standard = buildService({
+      name: "Standard Plan",
+      description: "Monthly retainer.",
+      url: "https://example.com/standard-plan",
+      offerPrice: { value: 1500, currency: "USD" },
+    });
+    expect(standard.offers).toMatchObject({
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: 1500,
+        priceCurrency: "USD",
+        unitText: "MONTHLY",
+      },
+    });
+
+    const premium = buildService({
+      name: "Premium Plan",
+      description: "Monthly retainer.",
+      url: "https://example.com/premium-plan",
+      offerPrice: { value: 3000, currency: "USD" },
+    });
+    expect(premium.offers).toMatchObject({
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: 3000,
+        priceCurrency: "USD",
+        unitText: "MONTHLY",
+      },
+    });
+  });
+
   it("omits Offer block when offerPrice is absent", () => {
     const out = buildService({
       name: "Free Audit",
