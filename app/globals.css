@@ -21,6 +21,10 @@
   --color-muted: #a3a3a3;
   --color-border: #1f1f1f;
 
+  /* Semantic error state — used by LeadForm validation feedback and any
+     future error UI (toasts, banner messages). WCAG AA on black: 6.07:1. */
+  --color-error: #ff6b6b;
+
   /* Typography (Poppins var injected by next/font in app/layout.tsx) */
   --font-sans: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
 
