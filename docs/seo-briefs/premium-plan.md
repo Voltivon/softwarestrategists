@@ -1,14 +1,70 @@
-# Premium plan brief
+# Flagship plan brief (formerly "Premium plan brief" — renamed 2026-05-12)
 
 > **Page identity**
-> - Slug: `/premium-plan` (locked per CLAUDE.md §0)
+> - Slug: `/premium-plan` (locked per CLAUDE.md §0 slug freeze — visible
+>   display name renamed to "Flagship Plan" 2026-05-12; slug unchanged)
+> - Visible display name: **Flagship Plan** (was "Premium Plan" before
+>   2026-05-12 — see revision note in §0)
 > - Tier: 1
 > - Page type: Service-plan / pricing-tier detail page
 > - Site: SoftwareStrategists — Marketing & AI Automation Agency
-> - Plan price: **$3,000/mo** (locked per CLAUDE.md §0)
+> - Plan price: **$3,000/mo** — RETAINED in JSON-LD `Service.offers.price`
+>   for SEO indexing, **HIDDEN from all visible page surfaces** per
+>   Human-CEO call 2026-05-12 (see revision note below).
 > - Service area: Inland Empire, CA (Redlands, San Bernardino, Loma Linda, Yucaipa, Highland)
 > - Brief author: SEO Agent (Workflow A — lightweight dispatch)
 > - Brief date: 2026-05-12
+
+---
+
+## 0. REVISION NOTE — Display-name rename + pricing visibility (2026-05-12)
+
+This brief was authored before the Human CEO's session-locked decisions
+on plan display names and pricing visibility. Where the body below
+conflicts with this revision note, **this revision note wins.**
+
+**Locked decisions (Human CEO 2026-05-12, see CLAUDE.md §0):**
+
+1. **Visible display name rename: "Premium" → "Flagship" everywhere.**
+   The URL slug `/premium-plan` is unchanged per CLAUDE.md §0 slug
+   freeze. Every reference in the body below to "Premium" (as a visible
+   plan-name — h1, hero, OG, FAQ Q&A, body copy, comparison-table)
+   should be read as **"Flagship"** for implementation. JSON-LD URLs,
+   `@id`s, and the route file `app/premium-plan/page.tsx` keep the slug.
+2. **Visible pricing: HIDDEN.** No `$3,000/mo` (or any other dollar
+   figure) anywhere user-facing — not in h1, title, meta description,
+   hero rail, body copy, OG/Twitter, FAQ answers. Superseding values
+   for the §6/§9 spec rows (implemented in
+   `app/premium-plan/page.tsx`):
+   - Title: `Flagship Plan · Custom Website + CRM | SoftwareStrategists`
+   - Meta description: `Custom website, smart lead capture, self-booking, CRM integrations, multi-location support, and a priority 24-hour SLA for Inland Empire service businesses.`
+   - h1: `Flagship Plan` (no price suffix)
+   - OG title: `Flagship Plan · Custom Website + Lead Capture + CRM`
+   - OG description: capability-led, no dollar amount
+3. **Service JSON-LD changes:**
+   - `name` → `"Flagship Plan"` (visible-name + JSON-LD-name parity is
+     required by Google's structured-data guidelines).
+   - `offers.price` → **RETAINED at `3000`.** Search engines continue
+     to index the price; site visitors do not see it.
+   - `description` → rewritten to drop dollar amount; opens with
+     "A flagship-tier monthly platform…" (legacy text said
+     "A premium-tier…").
+   - `url` / `@id` → unchanged (`/premium-plan` slug freeze).
+4. **Pricing CTA path: audit-led.** Plan page primary CTA → `/free-audit`
+   ("Get a free audit — we'll propose the right plan"). Secondary CTA →
+   `/contact`. The hero right rail is an audit-led prompt, not a price
+   card.
+5. **FAQ Q&A renames:**
+   - "What makes Premium different from Standard?" → **"What makes
+     Flagship different from Standard?"**
+   - "Who is the Premium plan for?" → **"Who is the Flagship plan for?"**
+   - "Can I upgrade from Standard to Premium later?" → **"Can I upgrade
+     from Standard to Flagship later?"**
+   - "Is there a contract?" — body answer drops "Premium" in favor of
+     "Flagship".
+6. **Carry-over callout copy** — "Everything in the Standard plan, plus:"
+   stays, but the supporting prose drops "$1,500/mo" and any "Premium
+   layers…" phrase reads "Flagship layers…".
 
 ---
 

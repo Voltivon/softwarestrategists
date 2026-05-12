@@ -11,6 +11,17 @@
 
 ---
 
+## 0. REVISION NOTE — Plan rename (2026-05-12)
+
+Where this brief references "Premium" as a plan-name in visible body
+copy (§6 paragraph-2 "Standard and Premium are month-to-month"),
+implement as **"Flagship"** in `app/about/page.tsx`. The URL slug
+`/premium-plan` is unchanged per CLAUDE.md §0 slug freeze, so the §8
+internal-links note ("No links to `/standard-plan` or `/premium-plan`")
+remains accurate as written.
+
+---
+
 ## 1. Target keyword
 
 ### Primary keyword

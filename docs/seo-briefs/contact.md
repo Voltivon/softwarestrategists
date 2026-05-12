@@ -11,6 +11,16 @@
 
 ---
 
+## 0. REVISION NOTE — Plan rename (2026-05-12)
+
+The visible display name of `/premium-plan` was renamed from "Premium
+Plan" → **"Flagship Plan"** (slug unchanged per CLAUDE.md §0 slug
+freeze). This brief's §8 internal-link prohibition ("No links to
+`/standard-plan` or `/premium-plan`") remains accurate as written —
+the slug stays `/premium-plan`; only the visible display name changed.
+
+---
+
 ## 1. Target keyword
 
 ### Primary keyword

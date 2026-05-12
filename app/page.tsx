@@ -92,7 +92,7 @@ const FAQ_ITEMS: FAQItemData[] = [
   {
     question: "Do I have to sign a long-term contract?",
     answer:
-      "No. Our Standard and Premium plans are month-to-month. We earn the next month by delivering the current one.",
+      "No. Our Standard and Flagship plans are month-to-month. We earn the next month by delivering the current one.",
   },
   {
     question:
@@ -365,7 +365,7 @@ export default function HomePage() {
                 Transparent pricing, no long contracts.
               </h3>
               <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                Our Standard and Premium plans run month-to-month. We earn the
+                Our Standard and Flagship plans run month-to-month. We earn the
                 next month by delivering the current one — not by locking you
                 into a twelve-month minimum.
               </p>
@@ -425,8 +425,7 @@ export default function HomePage() {
                     teams ready to graduate from DIY marketing.
                   </p>
                   <p className="mt-auto pt-2 text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
-                    Transparent pricing — see plan details{" "}
-                    <span aria-hidden="true">→</span>
+                    See plan details <span aria-hidden="true">→</span>
                   </p>
                 </div>
               </Card>
@@ -438,8 +437,11 @@ export default function HomePage() {
                   <span className="text-[0.625rem] font-semibold uppercase tracking-widest text-[var(--color-accent)]">
                     Plan 02
                   </span>
+                  {/* Display name renamed "Premium" → "Flagship" 2026-05-12;
+                      URL slug /premium-plan unchanged per CLAUDE.md §0 slug
+                      freeze. */}
                   <h3 className="text-[length:var(--text-h3)] font-bold leading-tight text-[var(--color-fg)]">
-                    Premium
+                    Flagship
                   </h3>
                   <p className="text-sm leading-relaxed text-[var(--color-muted)]">
                     The full pillar stack. Everything in Standard plus paid
@@ -448,8 +450,7 @@ export default function HomePage() {
                     three pillars.
                   </p>
                   <p className="mt-auto pt-2 text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
-                    Transparent pricing — see plan details{" "}
-                    <span aria-hidden="true">→</span>
+                    See plan details <span aria-hidden="true">→</span>
                   </p>
                 </div>
               </Card>

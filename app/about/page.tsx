@@ -262,7 +262,7 @@ export default function AboutPage() {
               <span className="font-semibold text-[var(--color-fg)]">
                 No long contracts, no surprise scope.
               </span>{" "}
-              Our Standard and Premium plans are month-to-month. We earn the
+              Our Standard and Flagship plans are month-to-month. We earn the
               next month by delivering the current one. The scope is written
               in plain English at the start, and changes get discussed before
               they hit a line item.

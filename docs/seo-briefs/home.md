@@ -11,6 +11,19 @@
 
 ---
 
+## 0. REVISION NOTE — Plan rename (2026-05-12)
+
+Human CEO renamed the visible display name of `/premium-plan` from
+**"Premium Plan"** to **"Flagship Plan"** (slug unchanged per CLAUDE.md §0
+slug freeze). Anywhere this brief references "Premium" or "Premium plan"
+as a visible-surface name (FAQ Q&A, "Plans teaser" tile, body copy,
+internal-link anchor text), implement as **"Flagship" / "Flagship plan"**
+in `app/page.tsx`. JSON-LD `@id`s, hrefs, and registry slug entries
+remain `/premium-plan`. Visible pricing remains off the homepage (this
+was already the case pre-rename).
+
+---
+
 ## 1. Target keyword
 
 ### Primary keyword

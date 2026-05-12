@@ -12,6 +12,22 @@
 
 ---
 
+## 0. REVISION NOTE — Plan rename + pricing visibility (2026-05-12)
+
+Human CEO renamed the visible display name of `/premium-plan` from
+"Premium Plan" → **"Flagship Plan"** (slug unchanged per CLAUDE.md §0
+slug freeze) and hid visible plan pricing site-wide. Where this brief
+references "Premium" / "Premium plan" as a visible plan-name (in body
+copy, internal-link anchor text, or pillar-to-plan callouts),
+implement as **"Flagship" / "Flagship plan"** in
+`app/local-seo/page.tsx`. Where this brief references a dollar
+amount tied to a plan tier, drop the amount from visible copy —
+JSON-LD on the plan pages still indexes the price, but pillar pages
+do not display it. The URL slug `/premium-plan` in internal-link
+`href`s and JSON-LD `@id`s is unchanged.
+
+---
+
 ## 1. Target keyword
 
 ### Primary keyword

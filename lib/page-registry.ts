@@ -96,7 +96,9 @@ export const PAGES: readonly PageEntry[] = [
   },
   {
     slug: "/premium-plan",
-    navLabel: "Premium Plan",
+    // Display name renamed from "Premium" -> "Flagship" by Human CEO 2026-05-12.
+    // Slug stays /premium-plan per CLAUDE.md §0 slug freeze.
+    navLabel: "Flagship Plan",
     tier: 1,
     jsonLdType: "Service",
     sitemap: { priority: 0.8, changeFrequency: "monthly" },

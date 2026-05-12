@@ -4,19 +4,24 @@
 // (Human-CEO bullets locked 2026-05-12).
 //
 // What's locked:
-//   - Visible $1,500/mo price in hero (matches JSON-LD offerPrice.value=1500).
+//   - VISIBLE PRICING HIDDEN (Human CEO 2026-05-12). No dollar amounts in h1,
+//     hero rail, body copy, OG, FAQ. Service JSON-LD offerPrice STAYS at 1500
+//     for SEO indexing (search engines see it; site visitors do not).
+//   - Pricing CTA is AUDIT-LED → /free-audit primary, /contact secondary.
 //   - 21 "What's included" bullets in 5 categories — VERBATIM from brief §6.5.
 //     Category eyebrows are NOT h3s (would break the h1+h2-only hierarchy);
 //     rendered as styled <span> labels above each bulleted list.
-//   - 4 FAQ Q/A pairs VERBATIM from brief §6.5.
-//   - Bidirectional cross-tier link to /premium-plan (FAQ #1 + final CTA).
+//   - 4 FAQ Q/A pairs from brief §6.5 (FAQ #1 references "Flagship plan" —
+//     visible-name rename 2026-05-12; slug /premium-plan unchanged).
+//   - Bidirectional cross-tier link to /premium-plan (FAQ #1 + final CTA),
+//     surfaced as "Flagship plan" in visible copy.
 //   - One natural mention each of /ai-automation, /local-seo,
 //     /full-service-marketing (per brief §8).
 //
 // Hard constraints (CLAUDE.md §0 + §4 + brief §10):
 //   - NAP from lib/business.ts (zero hard-coded phone / email / city).
 //   - Single <h1>. GA4 not re-injected (lives in app/layout.tsx).
-//   - Service JSON-LD with offerPrice ($1,500) + providerRef (shared
+//   - Service JSON-LD with offerPrice (1500) + providerRef (shared
 //     LocalBusiness @id) — NO LocalBusiness re-emission on this page.
 //   - <FAQ> auto-mounts FaqPageJsonLd — do NOT duplicate.
 //   - No fabricated metrics / testimonials / awards (CLAUDE.md §4 honesty).
@@ -49,13 +54,17 @@ import { ServiceJsonLd } from "@/components/seo/ServiceJsonLd";
 // double-suffix). Same pattern used on /contact and /free-audit.
 // ---------------------------------------------------------------------------
 
+// Pricing-visibility refactor 2026-05-12: dollar amount removed from all
+// visible surfaces (title, meta description, OG, Twitter). JSON-LD offerPrice
+// still emits 1500 for SEO indexing — that's a separate surface (search
+// engines see it; humans browsing the page do not).
 const PAGE_TITLE =
-  "Standard Plan · $1,500/mo Marketing | SoftwareStrategists"; // 57 chars
+  "Standard Plan · Local SEO Platform | SoftwareStrategists"; // 56 chars
 const PAGE_DESCRIPTION =
-  "Standard plan from SoftwareStrategists — $1,500/mo platform with live GBP dashboard, lead inbox, review queue, content scheduling, and monthly strategy."; // 152 chars
-const OG_TITLE = "Standard Plan · $1,500/mo Marketing & AI Automation"; // 51 chars
+  "Month-to-month local-SEO and reputation platform — live GBP dashboard, lead inbox, review queue, content scheduling, and monthly strategy calls. Inland Empire."; // 159 chars
+const OG_TITLE = "Standard Plan · Local SEO & Reputation Platform"; // 47 chars
 const OG_DESCRIPTION =
-  "$1,500/mo platform for Inland Empire small businesses — live GBP dashboard, lead inbox with call tracking, AI-drafted review responses, content scheduler, monthly strategy calls. Month-to-month."; // 195 chars
+  "A month-to-month local-SEO and reputation platform for Inland Empire small businesses — live GBP dashboard, lead inbox with call tracking, AI-drafted review responses, content scheduler, monthly strategy. Month-to-month, no contract."; // 234 chars
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -70,7 +79,8 @@ export const metadata: Metadata = {
     // og:image intentionally omitted — no asset shipped yet. Same posture as
     // / and /contact (better to omit than ship a broken URL). TODO Phase 1
     // polish: ship /og/standard-plan.png (1200×630, black bg, neon-green
-    // corner brackets, "$1,500/mo" headline).
+    // corner brackets, "Standard Plan" headline — no dollar amount per
+    // pricing-visibility rule 2026-05-12).
   },
   twitter: {
     card: "summary_large_image",
@@ -158,14 +168,14 @@ const INCLUDED_CATEGORIES: BulletCategory[] = [
 
 const FAQ_ITEMS: FAQItemData[] = [
   {
-    question: "How is the Standard plan different from the Premium plan?",
+    question: "How is the Standard plan different from the Flagship plan?",
     answer:
-      "Standard gives you the full local-SEO + reviews + reporting platform: live GBP dashboard, lead inbox, review queue, content scheduling, monthly strategy calls. Premium adds the custom website (built, hosted, and maintained by us), advanced lead-capture and booking tools, CRM integrations (Housecall Pro, Jobber, ServiceTitan), multi-location support, and a priority 24-hour SLA. If you already have a working website and want the local-SEO and reputation engine running underneath it, Standard is usually the right place to start. (See /premium-plan for the full comparison.)",
+      "Standard gives you the full local-SEO + reviews + reporting platform: live GBP dashboard, lead inbox, review queue, content scheduling, monthly strategy calls. Flagship adds the custom website (built, hosted, and maintained by us), advanced lead-capture and booking tools, CRM integrations (Housecall Pro, Jobber, ServiceTitan), multi-location support, and a priority 24-hour SLA. If you already have a working website and want the local-SEO and reputation engine running underneath it, Standard is usually the right place to start. (See /premium-plan for the full comparison.)",
   },
   {
     question: "What if I outgrow the Standard plan?",
     answer:
-      "Move up to Premium whenever you need a custom website, booking tools, CRM integration, or multi-location support. There's no upgrade fee and no contract renegotiation — we adjust the monthly invoice starting the next billing cycle.",
+      "Move up to Flagship whenever you need a custom website, booking tools, CRM integration, or multi-location support. There's no upgrade fee and no contract renegotiation — we adjust the monthly invoice based on the new plan starting the next billing cycle.",
   },
   {
     question: "Is there a contract?",
@@ -262,12 +272,15 @@ const SITE_URL =
 export default function StandardPlanPage() {
   return (
     <main className="flex-1">
-      {/* ===== 1. HERO — PRICE + VALUE PROP ============================
-          Brief §6 §1. Visible $1,500/mo price front-and-center. h1 + h2 +
-          one-line value prop + 3 natural pillar mentions (/ai-automation,
-          /local-seo, /full-service-marketing per brief §8). Primary CTA →
-          /free-audit; secondary text link → /contact. 5-city service area
-          present in the eyebrow + body copy. */}
+      {/* ===== 1. HERO — VALUE PROP (NO VISIBLE PRICING) ==============
+          Brief §6 §1, refactored 2026-05-12 to remove all visible dollar
+          amounts (Human CEO call). JSON-LD offerPrice still emits 1500 for
+          SEO indexing — see <ServiceJsonLd> at the bottom of the page.
+          h1 + h2 + one-line value prop + 3 natural pillar mentions
+          (/ai-automation, /local-seo, /full-service-marketing per brief §8).
+          Primary CTA → /free-audit (audit-led pricing path); secondary text
+          link → /contact. 5-city service area present in the eyebrow + body
+          copy. The right rail is now an audit-led prompt, not a price card. */}
       <section
         aria-labelledby="hero-heading"
         className="relative border-b border-[var(--color-border)] px-6 py-20 sm:px-10 sm:py-28 lg:py-32"
@@ -283,10 +296,7 @@ export default function StandardPlanPage() {
               id="hero-heading"
               className="text-[length:var(--text-h1)] font-bold leading-[1.05] tracking-tight text-[var(--color-fg)]"
             >
-              Standard Plan{" "}
-              <span className="text-[var(--color-accent)]">
-                — $1,500/mo
-              </span>
+              Standard Plan
             </h1>
 
             <h2 className="text-[length:var(--text-h3)] font-semibold leading-tight text-[var(--color-fg)] max-w-2xl">
@@ -309,8 +319,7 @@ export default function StandardPlanPage() {
                 AI workflow
               </Link>{" "}
               we build with you, content that actually ships, and clear
-              reporting. Month-to-month, no long contracts. Transparent
-              monthly pricing — see what&rsquo;s inside before you decide.
+              reporting. Month-to-month, no long contracts.
             </p>
 
             <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
@@ -327,14 +336,14 @@ export default function StandardPlanPage() {
                 href="/premium-plan"
                 className="text-[var(--color-accent)] no-underline hover:underline focus-visible:underline"
               >
-                Premium plan
+                Flagship plan
               </Link>
               .
             </p>
 
             <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
               <Button href="/free-audit" variant="primary" size="lg">
-                Start with a free audit
+                Get a free audit
               </Button>
               <Link
                 href="/contact"
@@ -345,28 +354,23 @@ export default function StandardPlanPage() {
             </div>
           </div>
 
-          {/* Price rail — sits to the right on desktop, stacks below copy on
-              mobile (so the $1,500/mo price is visible without horizontal
-              scroll on 375px). Mirrors /contact's right-rail composition. */}
+          {/* Audit-led rail — replaces the price card per the 2026-05-12
+              pricing-visibility refactor. Composition mirrors the prior
+              price rail (border + bullet list) so the page rhythm holds. */}
           <aside
-            aria-label="Standard plan price"
+            aria-label="Is Standard the right fit?"
             className="flex flex-col gap-4 border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 lg:self-start"
           >
             <span className="text-[0.625rem] font-semibold uppercase tracking-widest text-[var(--color-accent)]">
-              Standard plan
+              Not sure if Standard fits?
             </span>
-            <div className="flex items-baseline gap-1 flex-wrap">
-              <span className="text-[length:var(--text-h1)] font-bold leading-none text-[var(--color-fg)]">
-                $1,500
-              </span>
-              <span className="text-base font-semibold text-[var(--color-muted)]">
-                /mo
-              </span>
-            </div>
+            <p className="text-[length:var(--text-h4)] font-bold leading-tight text-[var(--color-fg)]">
+              Get a free audit — we&rsquo;ll propose the right plan.
+            </p>
             <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-              One monthly invoice. No setup fee. No long-term commitment. Cancel
-              the next month anytime — we earn it back by delivering the
-              current one.
+              We&rsquo;ll look at your Google Business Profile, your local
+              footprint, and how you currently capture leads — then recommend
+              the plan that matches the work, not the other way around.
             </p>
             <ul className="mt-2 flex flex-col gap-2 list-none p-0 m-0">
               {[
@@ -387,6 +391,11 @@ export default function StandardPlanPage() {
                 </li>
               ))}
             </ul>
+            <div className="mt-3">
+              <Button href="/free-audit" variant="primary" size="md">
+                Get a free audit
+              </Button>
+            </div>
           </aside>
         </div>
       </section>
@@ -510,8 +519,9 @@ export default function StandardPlanPage() {
 
       {/* ===== 5. FINAL CTA STRIP =====================================
           Brief §6 §5 + §8. Primary → /free-audit. Secondary → /premium-plan
-          (bidirectional cross-tier link motif). NOT a separate h2 — keeps
-          the page at single-h1 + 3-h2 (sections 2-4) hierarchy. */}
+          (bidirectional cross-tier link motif, surfaced as "Flagship plan"
+          per 2026-05-12 rename). NOT a separate h2 — keeps the page at
+          single-h1 + 3-h2 (sections 2-4) hierarchy. */}
       <section
         aria-label="Get started"
         className="relative px-6 py-24 sm:px-10 sm:py-28"
@@ -531,13 +541,13 @@ export default function StandardPlanPage() {
 
           <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
             <Button href="/free-audit" variant="primary" size="lg">
-              Start with a free audit
+              Get a free audit
             </Button>
             <Link
               href="/premium-plan"
               className="text-sm font-semibold uppercase tracking-widest text-[var(--color-fg)] no-underline transition-colors hover:text-[var(--color-accent)] focus-visible:text-[var(--color-accent)]"
             >
-              Need more? See the Premium plan →
+              Need more? See the Flagship plan →
             </Link>
           </div>
         </div>
@@ -549,6 +559,16 @@ export default function StandardPlanPage() {
           `offerPrice: { value: 1500, currency: "USD" }` → builder emits Offer
           + nested UnitPriceSpecification with `unitText: "MONTHLY"` (pinned
           by json-ld-builders.test.ts).
+
+          IMPORTANT: offerPrice is RETAINED here per Human-CEO 2026-05-12 call.
+          The dollar amount is HIDDEN from visible page surfaces (h1, hero,
+          rail, OG, FAQ, etc.) but PRESERVED in structured data so search
+          engines continue to index the price. Visitors browsing the page
+          don't see $1,500; Google does.
+
+          The `description` string is also free of any dollar amount —
+          matches the visible-surface posture (capability-led copy only).
+
           NO <LocalBusinessJsonLd> on this page — that block lives only on /
           and /contact and is referenced by @id here. */}
       <ServiceJsonLd

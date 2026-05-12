@@ -11,6 +11,24 @@
 
 ---
 
+## 0. REVISION NOTE — Plan rename + audit-led pricing path (2026-05-12)
+
+Two Human-CEO decisions (CLAUDE.md §0) affect this brief's interpretation:
+
+1. **Plan rename:** `/premium-plan` visible display name was renamed
+   "Premium Plan" → **"Flagship Plan"** (slug unchanged per CLAUDE.md
+   §0 slug freeze). This brief's §8 internal-link prohibition ("No
+   links to `/standard-plan`, `/premium-plan`, etc.") remains accurate.
+2. **Audit-led pricing path is now the canonical CTA flow for both
+   plan pages.** `/free-audit` is now the **primary CTA destination**
+   from both `/standard-plan` and `/premium-plan` (was "Start with a
+   free audit" before, but now plan-page hero rails are pure audit-led
+   prompts with no visible dollar amounts). This page's funnel
+   position is unchanged — but it carries more weight in the plan-pricing
+   journey post-2026-05-12.
+
+---
+
 ## 1. Target keyword
 
 ### Primary keyword

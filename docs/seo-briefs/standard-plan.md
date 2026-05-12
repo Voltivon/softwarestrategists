@@ -5,10 +5,53 @@
 > - Tier: 1
 > - Page type: Service-plan / pricing-tier detail page
 > - Site: SoftwareStrategists — Marketing & AI Automation Agency
-> - Plan price: **$1,500/mo** (locked per CLAUDE.md §0)
+> - Plan price: **$1,500/mo** — RETAINED in JSON-LD `Service.offers.price` for SEO indexing, **HIDDEN from all visible page surfaces** per Human-CEO call 2026-05-12 (see revision note below).
 > - Service area: Inland Empire, CA (Redlands, San Bernardino, Loma Linda, Yucaipa, Highland)
 > - Brief author: SEO Agent (Workflow A — lightweight dispatch)
 > - Brief date: 2026-05-12
+
+---
+
+## 0. REVISION NOTE — Pricing visibility + display-name refactor (2026-05-12)
+
+This brief was authored before the Human CEO's session-locked decisions on
+plan display names and pricing visibility. Where the body below conflicts
+with this revision note, **this revision note wins.**
+
+**Locked decisions (Human CEO 2026-05-12, see CLAUDE.md §0):**
+
+1. **Display name:** `/standard-plan` is shown to users as `Standard Plan`
+   (unchanged). The sibling page `/premium-plan` is renamed visible-side
+   from `Premium Plan` to `Flagship Plan`. URL slug `/premium-plan` is
+   unchanged per CLAUDE.md §0 slug freeze. Every reference in this brief
+   to "the Premium plan" / "Premium" (as a visible plan-name) should be
+   read as **"Flagship plan" / "Flagship"** for visible-surface copy.
+2. **Visible pricing: HIDDEN.** No `$1,500/mo` (or any other dollar
+   figure) anywhere user-facing — not in h1, title, meta description,
+   hero rail, body copy, OG/Twitter, FAQ answers, or comparison-table.
+   The §6/§7/§8/§9 spec rows below that quote `$1,500/mo` in the title,
+   meta description, h1, hero, OG/Twitter, or FAQ should be implemented
+   per the **superseding values** in `app/standard-plan/page.tsx`:
+   - Title: `Standard Plan · Local SEO Platform | SoftwareStrategists`
+   - Meta description: `Month-to-month local-SEO and reputation platform — live GBP dashboard, lead inbox, review queue, content scheduling, and monthly strategy calls. Inland Empire.`
+   - h1: `Standard Plan` (no price suffix)
+   - OG title: `Standard Plan · Local SEO & Reputation Platform`
+   - OG description: capability-led, no dollar amount
+3. **Service JSON-LD `offers.price`: RETAINED at `1500`.** Search engines
+   continue to index the price; site visitors do not see it. The
+   `Service.description` field in §7 should be implemented as the
+   capability-led string without a dollar amount.
+4. **Pricing CTA path: audit-led.** Plan page primary CTA → `/free-audit`
+   ("Get a free audit — we'll propose the right plan"). Secondary CTA →
+   `/contact`. No "request a quote" copy. The hero right rail is an
+   audit-led prompt, not a price card.
+5. **FAQ #1 ("How is the Standard plan different from the Premium plan?")**
+   — implement as **"How is the Standard plan different from the
+   Flagship plan?"** with "Premium" renamed to "Flagship" inside the
+   answer text. No dollar-amount references.
+6. **FAQ #2 ("What if I outgrow the Standard plan?")** — soften
+   "we adjust the monthly invoice" to "we adjust the monthly invoice
+   based on the new plan."
 
 ---
 

@@ -52,6 +52,13 @@ HVAC, Plumbing, Roofing, Electrical, Garage Door, Pest Control, Landscaping, Win
 ### Locked slugs
 Every URL slug in the build plan is intentional for SEO and must not be modified. Do not add stop words, change keyword order, pluralize, or rename. This includes Tier 1 (`/`, `/about`, `/contact`, `/free-audit`, `/standard-plan`, `/premium-plan`, `/privacy-policy`, `/terms`), Tier 2 (`/ai-automation`, `/local-seo`, `/full-service-marketing`), and all Tier 3-7 slugs documented in the project's build plan.
 
+### Plan display names + pricing visibility (Human CEO call 2026-05-12)
+- **Display names:** `/standard-plan` is shown to users as **"Standard Plan"**. `/premium-plan` is shown as **"Flagship Plan"** (renamed from "Premium" — slug unchanged per slug freeze above).
+- **Visible pricing: HIDDEN.** No `$1,500/mo` or `$3,000/mo` (or any other dollar figure) anywhere user-facing — not in h1, title, meta description, hero rail, body copy, OG/Twitter, FAQ answers, or comparison-table.
+- **Service JSON-LD `offers.price`: RETAINED** at `1500` (Standard) and `3000` (Flagship) for SEO indexing. Search engines see the price; site visitors do not.
+- **Pricing CTA path: audit-led.** Plan pages route to `/free-audit` as primary CTA ("Get a free audit — we'll propose the right plan"). Secondary CTA → `/contact`. No "request a quote" copy.
+- **Marketing pillar (`/full-service-marketing`) plan emphasis:** body copy favors the **Flagship Plan** as the natural fit for full-service marketing (custom website + ads + lead capture + CRM + multi-location all map to Flagship-only capabilities). Both plan links still present; copy nudges qualified visitors to Flagship.
+
 ---
 
 ## 1. Plugin / skill mandate

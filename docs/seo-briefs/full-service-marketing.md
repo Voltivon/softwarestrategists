@@ -12,6 +12,33 @@
 
 ---
 
+## 0. REVISION NOTE — Plan rename + pricing visibility + Flagship emphasis (2026-05-12)
+
+Three Human-CEO decisions (CLAUDE.md §0) affect this brief's
+interpretation:
+
+1. **Plan rename:** `/premium-plan` visible display name was renamed
+   "Premium Plan" → **"Flagship Plan"** (slug unchanged per CLAUDE.md
+   §0 slug freeze). Anywhere this brief references "Premium" / "Premium
+   plan" as a visible plan-name, implement as **"Flagship" / "Flagship
+   plan"** in `app/full-service-marketing/page.tsx`. The slug
+   `/premium-plan` in `href`s is unchanged.
+2. **Visible pricing hidden:** Drop `$1,500/mo` / `$3,000/mo` from any
+   pillar-to-plan callout body copy. JSON-LD on the plan pages indexes
+   the price; pillar pages do not display it.
+3. **Flagship emphasis (NEW for this pillar):** Per CLAUDE.md §0,
+   `/full-service-marketing` body copy should now **favor the Flagship
+   Plan as the natural fit** for full-service marketing (custom website
+   + ads + lead capture + CRM + multi-location all map to Flagship-only
+   capabilities). Both plan links still present; copy nudges qualified
+   visitors to Flagship rather than treating Standard/Flagship as
+   symmetric options. This is a meaningful editorial shift from the
+   neutral-tone original — when this pillar is implemented, the
+   plan-comparison section should lead with Flagship-tier capabilities
+   that match full-service-marketing intent.
+
+---
+
 ## 1. Target keyword
 
 ### Primary keyword

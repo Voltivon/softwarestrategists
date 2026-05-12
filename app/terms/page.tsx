@@ -92,7 +92,7 @@ export default function TermsPage() {
             </span>{" "}
             website. They explain how you can use the site, what we promise,
             and what we don&rsquo;t. Engagement contracts for paid services
-            (Standard plan, Premium plan, custom work) are separate documents
+            (Standard plan, Flagship plan, custom work) are separate documents
             signed at the start of a project &mdash; these Terms only cover
             the public website.
           </p>
